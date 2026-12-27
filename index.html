@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050a14" />
+  <meta name="description" content="A birthday surprise made with love for Surya Babu." />
+  <title>Happy Birthday, Surya Babu 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="photo-rain-layer" id="photo-rain-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Back to top"><span class="brand-mark">S</span><span>FOR MY BABU</span></a>
+    <a class="top-link" href="#bestie-zone">Bestie fun zone <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A LITTLE SURPRISE, MADE JUST FOR YOU</div>
+        <p class="overline">HAPPY BIRTHDAY</p>
+        <h1>SURYA<span class="name-period">.</span><br /><span class="name-sub">my Babu</span></h1>
+        <p class="hero-intro">Some people make life brighter just by being in it. You’re one of those people, and today, this little corner of the internet is all yours.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="open-surprise" type="button">Open your surprise <span aria-hidden="true">→</span></button>
+          <a class="button button-quiet" href="#memories">See our memories <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-footnote"><span class="tiny-sparkle">✦</span> Made with love, just for you.</div>
+      </div>
+
+      <div class="hero-art reveal" aria-label="Decorative birthday illustration">
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-monogram">S<span>B</span></div>
+        <div class="floating-chip chip-top">✦ &nbsp; YOUR DAY</div>
+        <div class="floating-chip chip-bottom"><span class="chip-dot"></span> FOREVER A FAVOURITE</div>
+        <span class="art-star star-one">✦</span><span class="art-star star-two">✧</span><span class="art-star star-three">✦</span>
+      </div>
+    </section>
+
+    <section class="letter-section section-shell" id="letter">
+      <div class="section-kicker reveal">01 / A NOTE FOR YOU</div>
+      <div class="letter-card reveal" id="letter-card">
+        <div class="letter-top"><span>TO MY DEAR BABU</span><span class="letter-heart">♥</span></div>
+        <h2>A birthday wish,<br /><em>from my heart.</em></h2>
+        <div class="letter-copy">
+          <p>Happy birthday, Surya. 💙</p>
+          <p>Surya Babu, Happy Birthday ra! ❤️ Nuvvu na life lo oka special person. Enni years nunchi mana friendship continue avtundo teliyadu kani, ee journey lo manam chala memories create chesukunnam. Konni rojulu full ga matladukuntam, konni rojulu asalu matladukomu, but mana friendship lo aa bond matram eppudu alage untundi. Nuvvu na best friend ga undadam naaku chala happy ga anipistundi.</p>
+          <p>Mana friendship lo chala funny moments unnayi, konni silly fights unnayi, konni memories unnayi. Eppudu anni perfect ga undakapovachu, sometimes misunderstandings kuda ravachu. But avi anni mana friendship lo oka part anthe. Enni situations vachina mana bond matram strong ga undalani korukuntunna. Netho share chesukunna memories anni naaku eppatiki special ra.</p>
+          <p>Life lo always happy days matrame undavu, konni ups untayi, konni downs untayi. Nee life lo ye situation vachina, happy ga unna, sad ga unna, success vachina, problems vachina, nenu nee pakkana untanu. Nuvvu eppudu feel avvalsina avasaram ledu ra, because nee every stage lo support cheyadaniki nenu untanu. Just be yourself and never stop smiling.</p>
+          <p>Ee birthday nee life lo chala happiness, success and beautiful memories teesukuraavali ani korukuntunna. Nee dreams anni fulfil avvali, nuvvu anukunnavi anni achieve cheyali. Eppudu happy ga undali, nee smile matram eppudu miss avvakudadhu. Mana friendship ilage enni years aina continue avvali.</p>
+          <p class="letter-signoff">Once again Happy Birthday Surya Babu! ❤️🫂 <span>💙</span></p>
+        </div>
+        <div class="letter-bottom"><span>WITH ALL THE BEST WISHES</span><span class="signature">Your bestie ✦</span></div>
+      </div>
+    </section>
+
+    <section class="memories-section section-shell" id="memories">
+      <div class="section-heading reveal">
+        <div><div class="section-kicker">02 / THE LITTLE MOMENTS</div><h2>Our memory lane<span class="blue-dot">.</span></h2></div>
+        <p>Big days, silly moments, random pictures — every memory has a place here.</p>
+      </div>
+
+      <div class="gallery-tools reveal">
+        <div class="gallery-count"><span class="count-number" id="photo-count">0</span><span>MEMORIES ADDED</span></div>
+        <div class="gallery-actions">
+          <label class="button button-outline upload-button" for="photo-input">＋ Add photos</label>
+        </div>
+        <input id="photo-input" type="file" accept="image/*" multiple hidden />
+      </div>
+
+      <div class="drop-zone reveal" id="drop-zone" tabindex="0" role="button" aria-label="Choose photos or drop them here">
+        <div class="drop-icon">＋</div>
+        <div><strong>Drop your favourite photos here</strong><span>or tap to choose pictures from your device</span></div>
+        <span class="drop-format">JPG · PNG · WEBP</span>
+      </div>
+
+      <div class="photo-showcase reveal" aria-label="Interactive 3D memory photo stack">
+        <div class="emoji-rail emoji-rail-left" aria-hidden="true"><span>💙</span><span>✨</span><span>⭐</span><span>🎈</span></div>
+        <button class="gallery-nav gallery-prev" id="gallery-prev" type="button" aria-label="Show previous photo">‹</button>
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite">
+        <article class="photo-card">
+          <img src="photos/memory-01-campus-selfie.webp" alt="A campus selfie together" loading="lazy" />
+          <span class="photo-index">MEMORY 01</span>
+        </article>
+        <article class="photo-card">
+          <img src="photos/memory-02-evening-selfie.webp" alt="A favourite selfie together" loading="lazy" />
+          <span class="photo-index">MEMORY 02</span>
+        </article>
+        <article class="photo-card">
+          <img src="photos/memory-03-framed-photo.webp" alt="A framed photo memory" loading="lazy" />
+          <span class="photo-index">MEMORY 03</span>
+        </article>
+        <article class="photo-card">
+          <img src="photos/memory-04-funny-moment.webp" alt="A funny moment together" loading="lazy" />
+          <span class="photo-index">MEMORY 04</span>
+        </article>
+        <article class="photo-card">
+          <img src="photos/memory-05-yellow-day.webp" alt="A cheerful day together" loading="lazy" />
+          <span class="photo-index">MEMORY 05</span>
+        </article>
+        <article class="photo-card">
+          <img src="photos/memory-06-filter-fun.jpeg" alt="A silly filter moment" loading="lazy" />
+          <span class="photo-index">MEMORY 06</span>
+        </article>
+        <article class="photo-card">
+          <img src="photos/memory-07-blue-shirt-memory.jpeg" alt="Another favourite day together" loading="lazy" />
+          <span class="photo-index">MEMORY 07</span>
+        </article>
+        <article class="photo-card">
+          <img src="photos/memory-08-surya-portrait.jpeg" alt="Surya, looking sharp" loading="lazy" />
+          <span class="photo-index">MEMORY 08</span>
+        </article>
+        <article class="photo-card">
+          <img src="photos/memory-09-outdoor-portrait.jpeg" alt="Surya enjoying the outdoors" loading="lazy" />
+          <span class="photo-index">MEMORY 09</span>
+        </article>
+        <article class="photo-card">
+          <img src="photos/memory-10-heart-filter-selfie.webp" alt="A little extra fun in a selfie" loading="lazy" />
+          <span class="photo-index">MEMORY 10</span>
+        </article>
+        <article class="photo-card landscape">
+          <img src="photos/memory-11-video-call-memory.webp" alt="A video-call memory" loading="lazy" />
+          <span class="photo-index">MEMORY 11</span>
+        </article>
+        <div class="gallery-empty" id="gallery-empty">
+          <div class="empty-symbol">▧</div>
+          <h3>Your memories will live here.</h3>
+          <p>Add your favourite pictures of you and Surya to make this page yours.</p>
+          <button class="text-button" id="empty-add" type="button">Choose photos <span>→</span></button>
+        </div>
+        </div>
+        <button class="gallery-nav gallery-next" id="gallery-next" type="button" aria-label="Show next photo">›</button>
+        <div class="emoji-rail emoji-rail-right" aria-hidden="true"><span>🎉</span><span>💫</span><span>💙</span><span>🎂</span></div>
+      </div>
+      <div class="gallery-status" aria-live="polite">
+        <span id="gallery-caption">MEMORY 01 · A FAVOURITE MOMENT</span>
+        <span id="gallery-position">01 / 11</span>
+      </div>
+      <p class="gallery-note"><span>ⓘ</span> Tap the photo in front to view it, or tap either side photo to bring it forward. You can also use the blue arrows or swipe on your phone. All 11 memories are included in this website.</p>
+    </section>
+
+    <section class="notes-section section-shell" id="little-notes">
+      <div class="section-heading reveal">
+        <div><div class="section-kicker">03 / A FEW LITTLE REMINDERS</div><h2>Read this whenever<span class="blue-dot">.</span></h2></div>
+        <p>Three small notes for the days when you need a reminder of how much good is ahead.</p>
+      </div>
+      <div class="note-grid">
+        <article class="note-card reveal">
+          <div class="note-number">01</div><div class="note-symbol">✦</div>
+          <h3>When life gets tough</h3>
+          <p class="note-hidden">Take a breath, trust yourself, and remember how far you have already come. You are stronger than a difficult day.</p>
+          <button class="note-toggle" type="button" aria-expanded="false">Open note <span>＋</span></button>
+        </article>
+        <article class="note-card reveal">
+          <div class="note-number">02</div><div class="note-symbol">☼</div>
+          <h3>When something amazing happens</h3>
+          <p class="note-hidden">Celebrate every win, big or small. I hope you never stop being proud of the person you are becoming.</p>
+          <button class="note-toggle" type="button" aria-expanded="false">Open note <span>＋</span></button>
+        </article>
+        <article class="note-card reveal">
+          <div class="note-number">03</div><div class="note-symbol">♡</div>
+          <h3>Whenever you need a friend</h3>
+          <p class="note-hidden">You have someone cheering for you, wishing the best for you, and hoping life gives you every reason to smile. Always.</p>
+          <button class="note-toggle" type="button" aria-expanded="false">Open note <span>＋</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="fun-section section-shell" id="bestie-zone">
+      <div class="section-heading reveal">
+        <div><div class="section-kicker">04 / THE BABU FUN ZONE</div><h2>Okay, birthday boy…<span class="blue-dot">!</span></h2></div>
+        <p>Serious wishes are done. Now it is time for some bestie-level nonsense.</p>
+      </div>
+      <div class="fun-grid">
+        <article class="fun-card reveal">
+          <div class="fun-emoji">🎯</div><div class="fun-label">BESTIE CHALLENGE</div>
+          <h3>How well do you know your bestie?</h3>
+          <p>Answer these totally official and highly scientific questions.</p>
+          <div class="quiz-question" id="quiz-question">Question 1: Who is more likely to start laughing at the wrong time?</div>
+          <div class="quiz-options" id="quiz-options">
+            <button class="quiz-option" type="button" data-answer="you">Me 😇</button>
+            <button class="quiz-option" type="button" data-answer="babu">Babu 😎</button>
+            <button class="quiz-option" type="button" data-answer="both">Both of us 😂</button>
+          </div>
+          <p class="quiz-feedback" id="quiz-feedback" aria-live="polite">Pick your answer, Babu.</p>
+          <button class="text-button" id="quiz-next" type="button" hidden>Next question →</button>
+        </article>
+        <article class="fun-card fun-card-glow reveal">
+          <div class="fun-emoji">🤣</div><div class="fun-label">THE BABU GENERATOR</div>
+          <h3>Roast or toast?</h3>
+          <p>Tap for a random bestie-approved message. No complaints accepted.</p>
+          <div class="roast-result" id="roast-result">Your result is waiting… 👀</div>
+          <div class="roast-actions">
+            <button class="button button-outline" id="roast-button" type="button">Roast Babu 🔥</button>
+            <button class="button button-primary" id="toast-button" type="button">Hype Babu 💙</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cake-section section-shell reveal" id="make-a-wish">
+      <div class="section-kicker">05 / THE BIRTHDAY MOMENT</div>
+      <div class="cake-card">
+        <div class="cake-copy">
+          <div class="cake-label">A LITTLE WISH FOR YOU <span>✦</span></div>
+          <h2>Make a wish,<br /><em>Surya Babu.</em></h2>
+          <p>Take a deep breath, close your eyes for a second, and wish for everything your heart is hoping for. You deserve beautiful things, Babu. 💙</p>
+          <button class="button button-primary cake-button" id="blow-candles" type="button">Blow the candles <span>✦</span></button>
+          <p class="cake-message" id="cake-message" aria-live="polite" hidden>Your wish is on its way. May this new chapter bring you more happiness than you can imagine. Happy birthday, my Babu! 💙</p>
+        </div>
+        <div class="cake-art" aria-label="A blue birthday cake with three glowing candles">
+          <div class="cake-spark cake-spark-one">✦</div><div class="cake-spark cake-spark-two">✧</div><div class="cake-spark cake-spark-three">✦</div>
+          <div class="cake-candles">
+            <div class="cake-candle"><span class="candle-flame"></span><span class="candle-wick"></span></div>
+            <div class="cake-candle"><span class="candle-flame"></span><span class="candle-wick"></span></div>
+            <div class="cake-candle"><span class="candle-flame"></span><span class="candle-wick"></span></div>
+          </div>
+          <div class="cake-tier cake-tier-top"><span>✦</span><span>♡</span><span>✦</span></div>
+          <div class="cake-tier cake-tier-middle"></div>
+          <div class="cake-tier cake-tier-bottom"></div>
+          <div class="cake-plate"></div>
+          <div class="cake-glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-section section-shell reveal">
+      <div class="final-line"></div>
+      <div class="final-star">✦</div>
+      <p class="section-kicker">06 / ONE LAST THING</p>
+      <h2>Here’s to more laughs,<br /><span>more memories</span> and more life.</h2>
+      <p class="final-copy">Wishing you a year that feels as special as you are, Surya Babu.</p>
+      <button class="button button-primary final-button" id="celebrate-button" type="button">Send birthday sparkle <span>✦</span></button>
+      <button class="button button-quiet wish-button" id="wish-button" type="button">Make a birthday wish <span>↗</span></button>
+      <p class="wish-result" id="wish-result" aria-live="polite"></p>
+      <div class="final-signoff">HAPPY BIRTHDAY, BABU <span>💙</span></div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>MADE WITH ♥ FOR SURYA</span><a href="#home">Back to top ↑</a></footer>
+
+  <div class="modal" id="surprise-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" id="close-modal" type="button" aria-label="Close">×</button>
+      <div class="modal-icon">💙</div>
+      <p class="section-kicker">A MESSAGE JUST FOR YOU</p>
+      <h2 id="modal-title">You matter, Babu.</h2>
+      <p>Thank you for being part of my story. I hope this year brings you new adventures, quiet happiness, big wins, and beautiful surprises. Keep shining, Surya. You deserve the world.</p>
+      <button class="button button-primary" id="modal-done" type="button">That made me smile ✦</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">A little birthday sparkle for you! 💙</div>
+  <script src="script.js"></script>
+</body>
+</html>
