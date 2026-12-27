@@ -202,6 +202,7 @@ button { color: inherit; }
 /* Extra birthday experience: gallery slideshow, personal notes and wish reveal. */
 .gallery-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .slideshow-button { white-space: nowrap; }
+.slideshow-button:disabled, .lightbox-nav:disabled { opacity: .45; cursor: default; transform: none; box-shadow: none; }
 .gallery-grid .photo-card { cursor: zoom-in; }
 
 .notes-section { padding-top: 58px; padding-bottom: 90px; }
@@ -226,20 +227,27 @@ button { color: inherit; }
 @keyframes wishReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 .lightbox {
-  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 28px 18px 22px; background: rgba(0, 4, 10, .96); backdrop-filter: blur(12px); cursor: default;
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; border: 0; padding: 70px 18px 22px; overflow: auto; color: var(--white);
+  background: rgba(0, 4, 10, .96); cursor: default;
 }
+.lightbox[open] { display: flex; flex-direction: column; align-items: center; }
+.lightbox::backdrop { backdrop-filter: blur(12px); }
+html:has(.lightbox[open]) { overflow: hidden; }
 .lightbox-stage { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2vw, 28px); width: 100%; min-height: 0; flex: 1; }
-.lightbox-image { display: block; max-width: min(78vw, 1050px); max-height: 76vh; object-fit: contain; border-radius: 10px; box-shadow: 0 18px 75px rgba(0, 0, 0, .55); }
+.lightbox-image { display: block; min-width: 0; max-width: min(78vw, 1050px); max-height: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 18px 75px rgba(0, 0, 0, .55); }
 .lightbox-close, .lightbox-nav {
   display: grid; place-items: center; border: 1px solid rgba(104, 196, 255, .38); border-radius: 50%;
   background: rgba(8, 27, 48, .9); color: #e8f6ff; cursor: pointer; transition: background .2s ease, transform .2s ease;
 }
-.lightbox-close:hover, .lightbox-nav:hover { background: #075ca1; transform: scale(1.06); }
+.lightbox-close:hover, .lightbox-nav:hover:not(:disabled) { background: #075ca1; transform: scale(1.06); }
 .lightbox-close { position: absolute; top: 18px; right: 20px; width: 43px; height: 43px; font-size: 28px; }
 .lightbox-nav { flex: 0 0 44px; width: 44px; height: 44px; font-size: 32px; line-height: 1; }
-.lightbox-caption { margin-top: 12px; color: #d4eaff; font-size: 13px; text-align: center; }
+.lightbox-details { max-width: min(100%, 480px); margin-top: 12px; text-align: center; overflow-wrap: anywhere; }
+.lightbox-caption { color: #d4eaff; font-size: 13px; }
 .lightbox-counter { margin-top: 7px; color: #65bfff; font-size: 10px; letter-spacing: .2em; }
+.lightbox-playback { flex-shrink: 0; min-width: 140px; margin-top: 14px; }
+.slideshow-button:focus-visible, .lightbox button:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; }
 
 @media (max-width: 760px) {
   .note-grid { grid-template-columns: 1fr; }
@@ -249,7 +257,7 @@ button { color: inherit; }
   .gallery-actions .button { font-size: 11px; padding: 11px 13px; }
   .lightbox { padding-inline: 8px; }
   .lightbox-stage { gap: 5px; }
-  .lightbox-image { max-width: calc(100vw - 112px); max-height: 73vh; }
+  .lightbox-image { max-width: calc(100vw - 96px); }
   .lightbox-nav { width: 35px; height: 35px; flex-basis: 35px; font-size: 27px; }
 }
 
