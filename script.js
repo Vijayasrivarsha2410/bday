@@ -5,10 +5,19 @@ const photoCount = document.getElementById('photo-count');
 const dropZone = document.getElementById('drop-zone');
 const modal = document.getElementById('surprise-modal');
 const toast = document.getElementById('toast');
+const slideshowButton = document.getElementById('start-slideshow');
+const lightbox = document.getElementById('photo-viewer');
+const lightboxPrevious = lightbox.querySelector('.lightbox-prev');
+const lightboxNext = lightbox.querySelector('.lightbox-next');
+const lightboxImage = lightbox.querySelector('.lightbox-image');
+const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+const lightboxCounter = lightbox.querySelector('.lightbox-counter');
+const lightboxDetails = lightbox.querySelector('.lightbox-details');
+const lightboxPlayback = lightbox.querySelector('.lightbox-playback');
 let selectedPhotos = [];
 const permanentCards = Array.from(gallery.querySelectorAll('.photo-card'));
 let toastTimer;
-let activeLightbox = null;
+let slideshowTimer;
 let lightboxIndex = 0;
 let currentGalleryIndex = 0;
 
@@ -150,6 +159,7 @@ function updateGalleryControls() {
   }
   if (previous) previous.disabled = total < 2;
   if (next) next.disabled = total < 2;
+  slideshowButton.disabled = total < 2;
 }
 
 function moveGalleryPhoto(direction) {
@@ -161,13 +171,17 @@ function moveGalleryPhoto(direction) {
 
 document.getElementById('gallery-prev').addEventListener('click', () => moveGalleryPhoto(-1));
 document.getElementById('gallery-next').addEventListener('click', () => moveGalleryPhoto(1));
+slideshowButton.addEventListener('click', () => {
+  openLightbox(currentGalleryIndex);
+  setSlideshowPlaying(true);
+});
 
 // Start with the 11 bundled memories already included in index.html.
 renderGallery();
 
 // Keyboard arrows also move through the one-at-a-time photo carousel.
 document.addEventListener('keydown', event => {
-  if (activeLightbox || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (lightbox.open || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.target.matches('input, textarea, select, button')) return;
   if (event.key === 'ArrowLeft') moveGalleryPhoto(-1);
   if (event.key === 'ArrowRight') moveGalleryPhoto(1);
@@ -202,93 +216,76 @@ gallery.addEventListener('click', event => {
     moveGalleryPhoto(1);
     return;
   }
-  const cards = getPhotoCards();
-  lightboxIndex = cards.indexOf(card);
-  openLightbox();
+  openLightbox(getPhotoCards().indexOf(card));
+});
+gallery.addEventListener('keydown', event => {
+  if (!event.target.matches('.photo-card') || !['Enter', ' '].includes(event.key)) return;
+  event.preventDefault();
+  event.target.click();
 });
 
 function getPhotoCards() {
   return Array.from(gallery.querySelectorAll('.photo-card'));
 }
 
-function openLightbox() {
-  closeLightbox();
-  const viewer = document.createElement('div');
-  viewer.className = 'lightbox';
-  viewer.setAttribute('role', 'dialog');
-  viewer.setAttribute('aria-modal', 'true');
-  viewer.setAttribute('aria-label', 'View memory photos');
-
-  const close = document.createElement('button');
-  close.className = 'lightbox-close';
-  close.type = 'button';
-  close.setAttribute('aria-label', 'Close photo viewer');
-  close.textContent = '×';
-
-  const previous = document.createElement('button');
-  previous.className = 'lightbox-nav lightbox-prev';
-  previous.type = 'button';
-  previous.setAttribute('aria-label', 'Previous photo');
-  previous.textContent = '‹';
-
-  const next = document.createElement('button');
-  next.className = 'lightbox-nav lightbox-next';
-  next.type = 'button';
-  next.setAttribute('aria-label', 'Next photo');
-  next.textContent = '›';
-
-  const image = document.createElement('img');
-  image.className = 'lightbox-image';
-  image.alt = 'A favourite memory';
-
-  const caption = document.createElement('div');
-  caption.className = 'lightbox-caption';
-
-  const counter = document.createElement('div');
-  counter.className = 'lightbox-counter';
-
-  const stage = document.createElement('div');
-  stage.className = 'lightbox-stage';
-  stage.append(previous, image, next);
-  viewer.append(close, stage, caption, counter);
-  viewer.addEventListener('click', event => {
-    if (event.target === viewer) closeLightbox();
-  });
-  close.addEventListener('click', closeLightbox);
-  previous.addEventListener('click', event => { event.stopPropagation(); showLightboxPhoto(-1); });
-  next.addEventListener('click', event => { event.stopPropagation(); showLightboxPhoto(1); });
-  document.body.appendChild(viewer);
-  activeLightbox = viewer;
+function openLightbox(index) {
+  const total = getPhotoCards().length;
+  if (!total || lightbox.open) return;
+  lightboxIndex = index;
+  lightboxPrevious.disabled = total < 2;
+  lightboxNext.disabled = total < 2;
+  lightboxPlayback.disabled = total < 2;
   updateLightboxPhoto();
+  lightbox.showModal();
 }
 
 function updateLightboxPhoto() {
-  if (!activeLightbox) return;
   const cards = getPhotoCards();
-  if (!cards.length) return closeLightbox();
-  lightboxIndex = (lightboxIndex + cards.length) % cards.length;
-  const card = cards[lightboxIndex];
-  const image = card.querySelector('img');
-  const lightboxImage = activeLightbox.querySelector('.lightbox-image');
+  const image = cards[lightboxIndex].querySelector('img');
   lightboxImage.src = image.currentSrc || image.src;
   lightboxImage.alt = image.alt || `Memory ${lightboxIndex + 1}`;
-  activeLightbox.querySelector('.lightbox-caption').textContent = image.alt || 'A favourite memory';
-  activeLightbox.querySelector('.lightbox-counter').textContent = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+  lightboxCaption.textContent = lightboxImage.alt;
+  lightboxCounter.textContent = `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
 }
 
 function showLightboxPhoto(direction) {
-  const cards = getPhotoCards();
-  if (!cards.length) return;
-  lightboxIndex = (lightboxIndex + direction + cards.length) % cards.length;
+  const total = getPhotoCards().length;
+  if (total < 2) return;
+  lightboxIndex = (lightboxIndex + direction + total) % total;
   updateLightboxPhoto();
 }
 
-function closeLightbox() {
-  if (activeLightbox) {
-    activeLightbox.remove();
-    activeLightbox = null;
+function setSlideshowPlaying(playing) {
+  window.clearInterval(slideshowTimer);
+  slideshowTimer = undefined;
+  if (playing && lightbox.open && !lightboxPlayback.disabled) {
+    slideshowTimer = window.setInterval(() => showLightboxPhoto(1), 4000);
   }
+  lightboxPlayback.textContent = slideshowTimer ? 'Pause slideshow' : 'Play slideshow';
+  lightboxDetails.setAttribute('aria-live', slideshowTimer ? 'off' : 'polite');
 }
+
+function browseLightbox(direction) {
+  setSlideshowPlaying(false);
+  showLightboxPhoto(direction);
+}
+
+lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+lightboxPrevious.addEventListener('click', () => browseLightbox(-1));
+lightboxNext.addEventListener('click', () => browseLightbox(1));
+lightboxPlayback.addEventListener('click', () => setSlideshowPlaying(!slideshowTimer));
+lightbox.addEventListener('click', event => {
+  if (event.target === lightbox) lightbox.close();
+});
+lightbox.addEventListener('close', () => setSlideshowPlaying(false));
+lightbox.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  browseLightbox(event.key === 'ArrowLeft' ? -1 : 1);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && slideshowTimer) setSlideshowPlaying(false);
+});
 
 function showToast(message) {
   toast.textContent = message;
